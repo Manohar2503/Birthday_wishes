@@ -27,3 +27,27 @@
 .moon{right:auto;left:7%;top:11%;width:108px;height:108px;opacity:1;border:1px solid #fff3c188;background:radial-gradient(ellipse at 34% 31%,#776f62 0 3%,#c6b997 3.5% 7%,transparent 7.5%),radial-gradient(ellipse at 67% 28%,#827966 0 4%,#c4b996 4.5% 8%,transparent 8.5%),radial-gradient(ellipse at 68% 65%,#817967 0 6%,#d0c19d 6.5% 10%,transparent 10.5%),radial-gradient(ellipse at 34% 72%,#847a66 0 4%,#cbbd9a 4.5% 8%,transparent 8.5%),radial-gradient(circle at 33% 30%,#fffde1 0,#f2e7c3 35%,#d7caa6 66%,#8c8b86 100%);box-shadow:0 0 26px 5px #fff0b94a,0 0 80px 22px #ffe7aa24,inset -13px -8px 20px #302b3677,inset 8px 8px 14px #fff9d677;transform:perspective(220px) rotateY(-13deg) rotateX(7deg);animation:moon-float 8s ease-in-out infinite;z-index:1}.moon:after{content:"";position:absolute;inset:0;left:0;top:0;width:100%;height:100%;border-radius:50%;background:linear-gradient(108deg,transparent 38%,#30314415 56%,#25263a55 100%);box-shadow:inset -13px -4px 19px #17182966,inset 5px 5px 12px #fff7d366}.moon-crater{display:none}@keyframes moon-float{0%,100%{transform:perspective(220px) rotateY(-13deg) rotateX(7deg) translateY(0)}50%{transform:perspective(220px) rotateY(-8deg) rotateX(10deg) translateY(-5px)}}
 @media(max-width:650px){.moon{left:4%;top:10%;width:72px;height:72px}}
 .tree-memory{display:block;text-align:left;cursor:zoom-in}.tree-memory .tree-star{position:absolute;right:-5px;top:-8px;color:#ffe38d;text-shadow:0 0 9px #ffe38d;font-size:13px}.ribbon-photo{cursor:zoom-in}
+
+/* Give each new page a soft, staggered arrival after the route transition. */
+.page-heading,.home-note,.page>.primary-button,.timeline-item,.sticker,.fight-card,.split-grid>.glass-card,.gallery-grid>.photo-card,.games-grid>.game-card,.cake-scene,.cake-actions,.letter-card,.memory-tree-wrap,.page-nav,.photo-ribbon{animation:content-arrive .55s cubic-bezier(.2,.75,.25,1) both}
+.page-heading{animation-delay:.08s}.photo-ribbon{animation-delay:.15s}.home-note,.page>.primary-button{animation-delay:.2s}
+.timeline-item:nth-child(2),.sticker:nth-child(2),.fight-card:nth-child(2),.split-grid>.glass-card:nth-child(2),.gallery-grid>.photo-card:nth-child(2),.games-grid>.game-card:nth-child(2){animation-delay:.1s}
+.timeline-item:nth-child(3),.sticker:nth-child(3),.fight-card:nth-child(3),.gallery-grid>.photo-card:nth-child(3),.games-grid>.game-card:nth-child(3){animation-delay:.18s}
+.timeline-item:nth-child(4),.sticker:nth-child(4),.fight-card:nth-child(4),.gallery-grid>.photo-card:nth-child(4),.games-grid>.game-card:nth-child(4){animation-delay:.26s}
+.timeline-item:nth-child(n+5),.sticker:nth-child(n+5),.gallery-grid>.photo-card:nth-child(n+5){animation-delay:.32s}
+.page-nav{animation-delay:.3s}
+.jump-menu{transform-origin:top right;animation:menu-arrive .2s ease-out both}
+.jump-menu button{transition:background .18s,transform .18s}.jump-menu button:hover{transform:translateX(4px)}
+.glass-card,.sticker,.photo-card,.game-card,.tree-memory{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.glass-card:hover{box-shadow:0 22px 65px #100b2860,inset 0 1px #ffffff3d;border-color:#ffffff55}
+.fight-card:hover,.game-card:hover{transform:translateY(-4px)}
+.ribbon-photo:focus-visible,.tree-memory:focus-visible{outline:3px solid #ffe38a;outline-offset:4px}
+@keyframes content-arrive{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes menu-arrive{from{opacity:0;transform:translateY(-8px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){.page-heading,.home-note,.page>.primary-button,.timeline-item,.sticker,.fight-card,.split-grid>.glass-card,.gallery-grid>.photo-card,.games-grid>.game-card,.cake-scene,.cake-actions,.letter-card,.memory-tree-wrap,.page-nav,.photo-ribbon,.jump-menu{animation:none}}
+
+.tree-memory-7{left:44%;top:3%;--string:30px;--tilt:-5deg;animation-delay:-.8s}
+.tree-memory-8{left:4%;top:62%;--string:35px;--tilt:12deg;animation-delay:-2.8s}
+@media(max-width:650px){.tree-memory-7{left:40%;top:2%}.tree-memory-8{left:2%;top:65%}}
+
+.falling-four{top:72%;left:33%;animation-delay:2.7s;animation-duration:9s}
